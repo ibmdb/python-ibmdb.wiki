@@ -81,7 +81,7 @@ print(connState)
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-active.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_116_ConnActive.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_116_ConnActive.py)
 
 ### ibm_db.autocommit ###
 `mixed ibm_db.autocommit ( IBM_DBConnection connection [, bool value] )`
@@ -114,7 +114,7 @@ print(autocommitstatus)
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-autocommit.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_051_SetAutocommit_01.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_051_SetAutocommit_01.py)
 
 ### ibm_db.bind_param ###
 `bool ibm_db.bind_param (IBM_DBStatement stmt, int parameter-number, string variable [, int parameter-type [, int data-type [, int precision [, int scale [, int size]]]]] )`
@@ -160,11 +160,11 @@ print(row)
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-bind_param.py),
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_140_BindParamSelectStmt.py),
-[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_141_BindParamSelectStmtMultipleParams_01.py),
-[Example4](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_142_BindParamSelectStmtMultipleParams_02.py),
-[Example5](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_144_BindParamInsertStmtPARAM_FILE.py),
-[Example6](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_145_BindRetrieveNoneEmptyString.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_140_BindParamSelectStmt.py),
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_141_BindParamSelectStmtMultipleParams_01.py),
+[Example4](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_142_BindParamSelectStmtMultipleParams_02.py),
+[Example5](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_144_BindParamInsertStmtPARAM_FILE.py),
+[Example6](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_145_BindRetrieveNoneEmptyString.py)
 
 ### ibm_db.callproc ###
 `( IBM_DBStatement [, ...] ) ibm_db.callproc( IBM_DBConnection connection, string procname [, parameters] )`
@@ -209,10 +209,10 @@ if stmt is not None:
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-callproc.py),
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_148_CallSPDiffBindPattern_01.py),
-[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_146_CallSPINAndOUTParams.py),
-[Example4](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_SPInOutBlob.py),
-[Example5](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_bool_callproc.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_148_CallSPDiffBindPattern_01.py),
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_146_CallSPINAndOUTParams.py),
+[Example4](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_SPInOutBlob.py),
+[Example5](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_bool_callproc.py)
 
 ### ibm_db.client_info ###
 `object ibm_db.client_info ( IBM_DBConnection connection )`
@@ -285,8 +285,8 @@ print(rc)
 ```
 Other Examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-close.py),
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_070_Close.py),
-[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_071_CloseSuccess.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_070_Close.py),
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_071_CloseSuccess.py)
 
 
 ### ibm_db.column_privileges ###
@@ -338,7 +338,7 @@ ibm_db.close(conn)
 
 **Example**
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-column_privileges.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_023_ColumnPrivileges.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_023_ColumnPrivileges.py)
 
 ### ibm_db.columns ###
 `IBM_DBStatement ibm_db.columns ( IBM_DBConnection connection [, string qualifier [, string schema [, string table-name [, string column-name]]]] )`
@@ -394,7 +394,7 @@ print("column name              : {}" .format(column_name))
 
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-columns.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_008_ColumnInfo.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_008_ColumnInfo.py)
 
 ### ibm_db.commit ###
 `bool ibm_db.commit ( IBM_DBConnection connection )`
@@ -437,7 +437,7 @@ ibm_db.close(conn)
 ```
 Other Examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-commit.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_021_CommitDelete.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_021_CommitDelete.py)
 
 ### ibm_db.conn_error ###
 `string ibm_db.conn_error ( [IBM_DBConnection connection] )`
@@ -469,7 +469,7 @@ except:
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-conn_error.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_081_ConnWrongUser.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_081_ConnWrongUser.py)
 
 ### ibm_db.conn_errormsg ###
 `string ibm_db.conn_errormsg ( [IBM_DBConnection connection] )`
@@ -501,7 +501,7 @@ except:
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-conn_errormsg.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_082_ConnWrongPwd.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_082_ConnWrongPwd.py)
 
 ### ibm_db.connect ###
 `IBM_DBConnection ibm_db.connect(string database, string user, string password , [dict options [, constant replace_quoted_literal]])`
@@ -726,7 +726,7 @@ rc = ibm_db.dropdb(conn, dbName)
 Othe examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-dropdb_LOCAL.py),
 [Example2](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-dropdb_REMOTE.py),
-[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_createDropDB.py)
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_createDropDB.py)
 
 ### ibm_db.exec_immediate ###
 `stmt_handle ibm_db.exec_immediate( IBM_DBConnection connection, string statement [, dict options] )`
@@ -784,7 +784,7 @@ print(df)
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-exec_immediate.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_113_DateTest.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_113_DateTest.py)
 
 ### ibm_db.execute ###
 `bool ibm_db.execute ( IBM_DBStatement stmt [, tuple parameters] )`
@@ -819,7 +819,7 @@ except:
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-execute.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_265_NoAffectedRows.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_265_NoAffectedRows.py)
 
 ### ibm_db.execute_many ###
 `mixed ibm_db.execute_many( IBM_DBStatement stmt, tuple seq_of_parameters )`
@@ -876,7 +876,7 @@ print(df3)
 ```
 Other examples:
 [Example1](http://htmlpreview.github.io/?https://github.com/IBM/db2-python/blob/master/HTML_Documentation/ibm_db-execute_many.html)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_execute_many.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_execute_many.py)
 
 ### ibm_db.fetch_tuple ###
 `tuple ibm_db.fetch_tuple ( IBM_DBStatement stmt [, int row_number] )`
@@ -910,7 +910,7 @@ ibm_db.close(conn)
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-fetch_tuple.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_154_AllFetches.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_154_AllFetches.py)
 
 ### ibm_db.fetch_assoc ###
 `dict ibm_db.fetch_assoc ( IBM_DBStatement stmt [, int row_number] )`
@@ -945,9 +945,9 @@ while ( row ):
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-fetch_assoc.py),
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_151_FetchAssocSelect_02.py),
-[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_153_FetchAssocSelect_04.py),
-[Example4](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_158_FetchAssocNestedSelects_02.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_151_FetchAssocSelect_02.py),
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_153_FetchAssocSelect_04.py),
+[Example4](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_158_FetchAssocNestedSelects_02.py)
 
 ### ibm_db.fetch_both ###
 `dict ibm_db.fetch_both ( IBM_DBStatement stmt [, int row_number] )`
@@ -980,8 +980,8 @@ while ( row ):
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-fetch_both.py),
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_161_FetchBothNestedSelects_01.py),
-[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_162_FetchBothNestedSelects_02.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_161_FetchBothNestedSelects_01.py),
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_162_FetchBothNestedSelects_02.py)
 
 ### ibm_db.fetch_row ###
 `bool ibm_db.fetch_row ( IBM_DBStatement stmt [, int row_number] )`
@@ -1023,7 +1023,7 @@ while ( row ):
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-fetch_row.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_036_FetchRow_02.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_036_FetchRow_02.py)
 
 ### ibm_db.field_display_size ###
 `int ibm_db.field_display_size ( IBM_DBStatement stmt, mixed column )`
@@ -1056,7 +1056,7 @@ for i in range(0, cols):
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-field_display_size.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_213_FieldDisplaySize_04.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_213_FieldDisplaySize_04.py)
 
 ### ibm_db.field_name ###
 `string ibm_db.field_name ( IBM_DBStatement stmt, mixed column )`
@@ -1089,8 +1089,8 @@ print(field_name)
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-field_name.py),
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_231_FieldTypeName.py),
-[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_240_FieldWidthPosName_01.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_231_FieldTypeName.py),
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_240_FieldWidthPosName_01.py)
 
 ### ibm_db.field_num ###
 `int ibm_db.field_num ( IBM_DBStatement stmt, mixed column )`
@@ -1133,7 +1133,7 @@ print(field_num)
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-field_num.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_111_FieldNumAddCol.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_111_FieldNumAddCol.py)
 
 ### ibm_db.field_precision ###
 `int ibm_db.field_precision ( IBM_DBStatement stmt, mixed column )`
@@ -1234,7 +1234,7 @@ for i in range(0, ibm_db.num_fields(result) ):
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-field_type.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_230_FieldTypePos.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_230_FieldTypePos.py)
 
 ### ibm_db.field_width ###
 `int ibm_db.field_width ( IBM_DBStatement stmt, mixed column )`
@@ -1267,7 +1267,7 @@ for i in range(0, ibm_db.num_fields(result) ):
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-field_width.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_240_FieldWidthPosName_01.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_240_FieldWidthPosName_01.py)
 
 ### ibm_db.foreign_keys ###
 `IBM_DBStatement ibm_db.foreign_keys ( IBM_DBConnection connection, string pk_qualifier, string pk_schema, string pk_table-name, string fk_qualifier, string fk_schema, string fk_table-name )`
@@ -1333,7 +1333,7 @@ print(row[7],"is a foreign key in", row[6], "referencing", row[3], "in table", r
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-foreign_keys.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_024_ForeignKeys.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_024_ForeignKeys.py)
 
 ### ibm_db.free_result ###
 `bool ibm_db.free_result ( IBM_DBStatement stmt )`
@@ -1367,8 +1367,8 @@ ibm_db.free_result(result)
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-free_result.py),
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_250_FreeResult_01.py),
-[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_251_FreeResult_02.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_250_FreeResult_01.py),
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_251_FreeResult_02.py)
 
 ### ibm_db.free_stmt ###
 `bool ibm_db.free_stmt ( IBM_DBStatement stmt )` **(DEPRECATED)**
@@ -1440,7 +1440,7 @@ ibm_db.close(conn)
 Other example:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-get_option_STATEMENT.py),
 [Example2](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-get_option_CONNECTION.py),
-[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_setgetOption.py)
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_setgetOption.py)
 
 ### ibm_db.next_result ###
 `IBM_DBStatement ibm_db.next_result ( IBM_DBStatement stmt )`
@@ -1539,7 +1539,7 @@ if resultSet_3:
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-next_result.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_200_MultipleRsltsetsUniformColDefs.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_200_MultipleRsltsetsUniformColDefs.py)
 
 ### ibm_db.num_fields ###
 `int ibm_db.num_fields ( IBM_DBStatement stmt )`
@@ -1573,7 +1573,7 @@ print(cols)
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-num_fields.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_102_NumFieldsSelect_01.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_102_NumFieldsSelect_01.py)
 
 ### ibm_db.num_rows ###
 `int ibm_db.num_rows ( IBM_DBStatement stmt )`
@@ -1619,9 +1619,9 @@ ibm_db.close(conn)
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-num_rows.py),
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_265_NoAffectedRows.py),
-[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_011_DeleteRowCount.py),
-[Example4](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_017_selectRowcountPrefetchSTMTOpt.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_265_NoAffectedRows.py),
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_011_DeleteRowCount.py),
+[Example4](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_017_selectRowcountPrefetchSTMTOpt.py)
 
 ### ibm_db.pconnect ###
 `IBM_DBStatement ibm_db.pconnect ( string database, string username, string password [, dict options] )`
@@ -1673,7 +1673,7 @@ except:
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-pconnect_DB.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_trusted_context_pconnect.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_trusted_context_pconnect.py)
 
 ### ibm_db.prepare ###
 `IBMDB_Statement ibm_db.prepare ( IBM_DBConnection connection, string statement [, dict options] )`
@@ -1727,7 +1727,7 @@ print(row)
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-prepare.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_000_PrepareDb.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_000_PrepareDb.py)
 
 ### ibm_db.primary_keys ###
 `IBM_DBStatement ibm_db.primary_keys ( IBM_DBConnection connection, string qualifier, string schema, string table-name )`
@@ -1767,7 +1767,7 @@ print("{} is primary key in table {} with index position {} in the key".format(r
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-primary_keys.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_025_PrimaryKeys.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_025_PrimaryKeys.py)
 
 ### ibm_db.procedure_columns ###
 `IBM_DBStatement ibm_db.procedure_columns ( IBM_DBConnection connection, string qualifier, string schema, string procedure, string parameter )`
@@ -1901,7 +1901,7 @@ rc = ibm_db.recreatedb(conn_attach, database)
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-recreatedb_REMOTE.py),
 [Example2](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-recreatedb_LOCAL.py),
-[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_recreateDB.py)
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_recreateDB.py)
 
 ### ibm_db.result ###
 `mixed ibm_db.result ( IBM_DBStatement stmt, mixed column )`
@@ -1936,8 +1936,8 @@ while (ibm_db.fetch_row(stmt)):
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-result.py),
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_03a_ResultNonExistCol.py),
-[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_031_ResultIndexPosition.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_03a_ResultNonExistCol.py),
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_031_ResultIndexPosition.py)
 
 ### ibm_db.rollback ###
 
@@ -1983,7 +1983,7 @@ print(res1)
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-rollback.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_021_CommitDelete.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_021_CommitDelete.py)
 
 ### ibm_db.server_info ###
 `IBM_DBServerInfo ibm_db.server_info ( IBM_DBConnection connection )`
@@ -2043,7 +2043,7 @@ print("Database codepage used                   : {}" .format(serverInfo.DB_CODE
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-server_info.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_300_ServerInfo.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_300_ServerInfo.py)
 
 ### ibm_db.set_option ###
 `bool ibm_db.set_option ( mixed resc, dict options, int type )`
@@ -2092,7 +2092,7 @@ ibm_db.close(conn)
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-set_option_CONNECTION.py),
 [Example2](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-set_option_STATEMENT.py),
-[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_setgetOption.py)
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_setgetOption.py)
 
 ### ibm_db.special_columns ###
 `IBM_DBStatement ibm_db.special_columns ( IBM_DBConnection connection, string qualifier, string schema, string table_name, int scope )`
@@ -2209,7 +2209,7 @@ while dataRecord['INDEX_NAME'] is not None:
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-statistics.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_197_StatisticsIndexes.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_197_StatisticsIndexes.py)
 
 ### ibm_db.stmt_error ###
 `string ibm_db.stmt_error ( [IBM_DBStatement stmt] )`
@@ -2244,7 +2244,7 @@ except:
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-stmt_error.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_6561_InsertNULLValues.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_6561_InsertNULLValues.py)
 
 ### ibm_db.stmt_errormsg ###
 `string ibm_db.stmt_errormsg ( [IBM_DBStatement stmt] )`
@@ -2282,7 +2282,7 @@ except:
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-stmt_errormsg.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_180_StmtErrMsg.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_180_StmtErrMsg.py)
 
 ### ibm_db.table_privileges ###
 `IBM_DBStatement ibm_db.table_privileges ( IBM_DBConnection connection [, string qualifier [, string schema [, string table_name]]] )`
