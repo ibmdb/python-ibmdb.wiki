@@ -57,6 +57,7 @@ Table of Contents
 * [ibm_db.stmt_errormsg](#ibm_dbstmt_errormsg)
 * [ibm_db.table_privileges](#ibm_dbtable_privileges)
 * [ibm_db.tables](#ibm_dbtables)
+* Context manager support with connection object
 
 ### ibm_db.active ###
 `bool ibm_db.active(IBM_DBConnection connection)`
@@ -535,24 +536,24 @@ where the parameter represents the following values:
         * `SQL_AUTOCOMMIT_ON` - AUTOCOMMIT is on
         * `SQL_AUTOCOMMIT_OFF` - AUTOCOMMIT is off
        Refer [ibm_db.autocommit](#ibm_dbautocommit) for example.
-    * `ATTR_CASE` ([Example](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_008_ColumnInfo.py))
+    * `ATTR_CASE` ([Example](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_008_ColumnInfo.py))
         * `CASE_NATURAL` - column names are returned in natural case.
         * `CASE_LOWER` - column names are returned in lower case.
         * `CASE_UPPER` - column names are returned in upper case.
-    * `SQL_ATTR_CURSOR_TYPE` ([Example](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_cursortype.py))
+    * `SQL_ATTR_CURSOR_TYPE` ([Example](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_cursortype.py))
         * `SQL_CURSOR_FORWARD_ONLY` - uses a forward-only cursor is created, which is the default and is supported on all database servers.
         * `SQL_CURSOR_KEYSET_DRIVEN` - uses a keyset-driven cursor, which is scrollable and allows random access in the result set but is currently only supported by IBM DB2 Universal Database.
         * `SQL_CURSOR_DYNAMIC` - uses a dynamic cursor
         * `SQL_CURSOR_STATIC` - uses a static cursor
-    * `SQL_ATTR_INFO_PROGRAMNAME` ([Example](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_setgetOption.py)) - A null-terminated user-defined character string, up to 20 bytes in length, used to specify the name of the application running on the client.
-    * `SQL_ATTR_USE_TRUSTED_CONTEXT` ([Example](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_trusted_context_connect.py)) - When connecting to a Db2 database server that supports trusted contexts, set this attribute if you want the connection you are creating to be a trusted connection.
-    * `SQL_ATTR_TRUSTED_CONTEXT_USERID` ([Example](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_trusted_context_connect.py)) - A user defined string containing a user ID. Use this on existing trusted connections to switch users. Do not use it when creating a trusted connection.
-    * `SQL_ATTR_TRUSTED_CONTEXT_PASSWORD` ([Example](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_trusted_context_connect.py)) - A user defined string containing a password. Use this attribute if the database server requires a password when switching users on a trusted connection. Set this attribute after setting the attribute SQL_ATTR_TRUSTED_CONTEXT_USERID and before executing any SQL statements that access the database server.
+    * `SQL_ATTR_INFO_PROGRAMNAME` ([Example](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_setgetOption.py)) - A null-terminated user-defined character string, up to 20 bytes in length, used to specify the name of the application running on the client.
+    * `SQL_ATTR_USE_TRUSTED_CONTEXT` ([Example](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_trusted_context_connect.py)) - When connecting to a Db2 database server that supports trusted contexts, set this attribute if you want the connection you are creating to be a trusted connection.
+    * `SQL_ATTR_TRUSTED_CONTEXT_USERID` ([Example](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_trusted_context_connect.py)) - A user defined string containing a user ID. Use this on existing trusted connections to switch users. Do not use it when creating a trusted connection.
+    * `SQL_ATTR_TRUSTED_CONTEXT_PASSWORD` ([Example](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_trusted_context_connect.py)) - A user defined string containing a password. Use this attribute if the database server requires a password when switching users on a trusted connection. Set this attribute after setting the attribute SQL_ATTR_TRUSTED_CONTEXT_USERID and before executing any SQL statements that access the database server.
     * `SQL_ATTR_CURRENT_SCHEMA` - A null-terminated character string containing the name of the schema to be used by CLI for the SQLColumns() call if the szSchemaName pointer is set to null. Refer to [ibm_db.columns](#ibm_dbcolumns) for example.
-    * `SQL_ATTR_INFO_USERID ` ([Example](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_053_AttrThruConn.py)) - The SQL_ATTR_INFO_USERID attribute is used to set the client user ID (accounting user ID) that is sent to a database. The SQL_ATTR_INFO_USERID attribute is for identification purposes only and is not used for any authentication. Do not confuse the SQL_ATTR_INFO_USERID attribute with the authentication user ID. The CLI driver has limit of 255 characters for the SQL_ATTR_INFO_USERID attribute.
-    * `SQL_ATTR_INFO_WRKSTNNAME` ([Example](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_053_AttrThruConn.py)) - The SQL_ATTR_INFO_WRKSTNNAME attribute is used to set the client workstation name that is sent to a database.  The CLI driver has limit of 255 characters for the SQL_ATTR_INFO_WRKSTNNAME attribute.
-    * `SQL_ATTR_INFO_ACCTSTR` ([Example](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_053_AttrThruConn.py)) - The SQL_ATTR_INFO_ACCTSTR attribute is used to set the client accounting string that is sent to a database. The CLI driver has limit of 255 characters for the SQL_ATTR_INFO_ACCTSTR attribute.
-    * `SQL_ATTR_INFO_APPLNAME` ([Example](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_053_AttrThruConn.py)) - The SQL_ATTR_INFO_APPLNAME attribute is used to set the client application name that is sent to a database. The CLI driver has limit of 255 characters for the SQL_ATTR_INFO_APPLNAME attribute.
+    * `SQL_ATTR_INFO_USERID ` ([Example](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_053_AttrThruConn.py)) - The SQL_ATTR_INFO_USERID attribute is used to set the client user ID (accounting user ID) that is sent to a database. The SQL_ATTR_INFO_USERID attribute is for identification purposes only and is not used for any authentication. Do not confuse the SQL_ATTR_INFO_USERID attribute with the authentication user ID. The CLI driver has limit of 255 characters for the SQL_ATTR_INFO_USERID attribute.
+    * `SQL_ATTR_INFO_WRKSTNNAME` ([Example](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_053_AttrThruConn.py)) - The SQL_ATTR_INFO_WRKSTNNAME attribute is used to set the client workstation name that is sent to a database.  The CLI driver has limit of 255 characters for the SQL_ATTR_INFO_WRKSTNNAME attribute.
+    * `SQL_ATTR_INFO_ACCTSTR` ([Example](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_053_AttrThruConn.py)) - The SQL_ATTR_INFO_ACCTSTR attribute is used to set the client accounting string that is sent to a database. The CLI driver has limit of 255 characters for the SQL_ATTR_INFO_ACCTSTR attribute.
+    * `SQL_ATTR_INFO_APPLNAME` ([Example](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_053_AttrThruConn.py)) - The SQL_ATTR_INFO_APPLNAME attribute is used to set the client application name that is sent to a database. The CLI driver has limit of 255 characters for the SQL_ATTR_INFO_APPLNAME attribute.
 
 For more information on these keywords, please refer [IBM data server driver configuration keywords](https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.swg.im.dbclient.config.doc/doc/c0054698.html).
 
@@ -635,7 +636,7 @@ rc = ibm_db.createdb(conn_attach, database)
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-createdb_REMOTE.py),
 [Example2](https://github.com/IBM/db2-python/blob/master/Jupyter_Notebooks/ibm_db-createdb.ipynb),
-[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_createDropDB.py)
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_createDropDB.py)
 
 ### ibm_db.createdbNX ###
 `bool ibm_db.createdbNX ( IBM_DBConnection connection, string dbName [, codeSet, mode] )`
@@ -2379,6 +2380,38 @@ while dataRecord:
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-tables.py)
+
+### Context manager with connection object ###
+
+Using a context manager with a connection object is a great way to ensure that resources are properly managed and cleaned up, especially in scenarios such as database connections where it's crucial to handle connections properly.
+Context manager can be achieved using python with statement.
+The Python with statement creates a runtime context that allows  to run a group of statements under the control of a context manager. 
+
+Below is an example of context manager for managing the ibm_db connection: 
+
+```
+import ibm_db
+import ibm_db_ctx
+
+conn_str = "DATABASE=database;HOSTNAME=hostname;PORT=port;PROTOCOL=TCPIP;UID=username;PWD=password"
+with ibm_db_ctx.Db2connect(conn_str, '','') as conn:
+    stmt = ibm_db.exec_immediate(conn, "SELECT * FROM my_table")
+    while ibm_db.fetch_row(stmt):
+        row = ibm_db.fetch_tuple(stmt)
+        print(row)
+```
+
+
+Creates an instance of Db2connect with 'conn_str'.Inside with' block, 'conn' represents the active database connection object.
+And perfomrs the database operations such as executing query (ibm_db.exec_immediate) and fetching results (ibm_db.fetch_row and ibm_db.fetch_tuple).
+The connection object is active only within with block.
+The connection gets automatically closed once the with block execution completed.
+
+Other examples:
+[Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_context_ConnDb.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_context_ConnDbUncatalogedConn.py)
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_context_ConnActive.py)
+
 
 ### Supported Options ###
 Python ibm_db driver supports only a subset of Db2 ODBC and CLI Driver's connection and statement level attributes. However, you can set other supported configuration keywords through db2dsdriver.cfg file. Refer to [db2dsdriver.cfg configuration keywords](https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.swg.im.dbclient.config.doc/doc/c0054698.html) for more details.
