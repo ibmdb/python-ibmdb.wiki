@@ -57,7 +57,7 @@ Table of Contents
 * [ibm_db.stmt_errormsg](#ibm_dbstmt_errormsg)
 * [ibm_db.table_privileges](#ibm_dbtable_privileges)
 * [ibm_db.tables](#ibm_dbtables)
-
+* Context manager support with connection object
 ### ibm_db.active ###
 `bool ibm_db.active(IBM_DBConnection connection)`
 
@@ -136,10 +136,33 @@ part of the optional input tuple to ibm_db.execute().
     * `SQL_PARAM_INPUT_OUTPUT` - the parameter is used for both input and output
     * `PARAM_FILE` - The data is stored in the file name specified in `variable` instead of in `variable` itself. This can be used to avoid storing lots of LOB data in memory.
 * data-type - A constant specifying the SQL data type that the Python variable should be bound as:
+    * `SQL_BIGINT`
     * `SQL_BINARY`
-    * `DB2_CHAR`
-    * `DB2_DOUBLE`
-    * `DB2_LONG`
+    * `SQL_BIT`
+    * `SQL_BLOB`
+    * `SQL_CHAR`
+    * `SQL_CLOB`
+    * `SQL_DBCLOB`
+    * `SQL_DECFLOAT`
+    * `SQL_DECIMAL`
+    * `SQL_DOUBLE`
+    * `SQL_FLOAT`
+    * `SQL_GRAPHIC`
+    *  `SQL_INTEGER`
+    *  `SQL_LONGVARBINARY`
+    *  `SQL_LONGVARCHAR`
+    *  `SQL_LONGVARGRAPHIC`
+    *  `SQL_NUMERIC`
+    *  `SQL_REAL`
+    *  `SQL_SMALLINT`
+    *  `SQL_TYPE_DATE`
+    *  `SQL_TYPE_TIME`
+    *  `SQL_TYPE_TIMESTAMP`
+    *  `SQL_VARBINARY`
+    *  `SQL_VARCHAR`
+    *  `SQL_VARGRAPHIC`
+    *  `SQL_WCHAR`
+    *  `SQL_XML`
 * precision - The precision of the variable
 * scale - The scale of the variable
 
@@ -243,7 +266,7 @@ Returns a read-only object with information about the database client.
 ```python
 import ibm_db
 conn=ibm_db.connect("DATABASE=database;HOSTNAME=hostname;PORT=port;PROTOCOL=TCPIP;UID=username;PWD=password",'','')
-clientinfo = ibm_db.client_info(conn)
+client = ibm_db.client_info(conn)
 if client:
     print("DRIVER_NAME: string(%d) \"%s\"" % (len(client.DRIVER_NAME), client.DRIVER_NAME))
     print("DRIVER_VER: string(%d) \"%s\"" % (len(client.DRIVER_VER), client.DRIVER_VER))
@@ -256,7 +279,7 @@ if client:
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-client_info.py)
-[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/IBM_DB/ibm_db/ibm_db_tests/test_310_ClientInfo.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_310_ClientInfo.py)
 
 ### ibm_db.close ###
 `bool ibm_db.close ( IBM_DBConnection connection )`
@@ -2379,6 +2402,36 @@ while dataRecord:
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-tables.py)
+
+### Context manager with connection object ###
+
+Using a context manager with a connection object is a great way to ensure that resources are properly managed and cleaned up, especially in scenarios such as database connections where it's crucial to handle connections properly.
+Context manager can be achieved using python with statement.
+The Python with statement creates a runtime context that allows  to run a group of statements under the control of a context manager. 
+
+Below is an example of context manager for managing the ibm_db connection : 
+
+```
+import ibm_db
+import ibm_db_ctx
+
+conn_str = "DATABASE=database;HOSTNAME=hostname;PORT=port;PROTOCOL=TCPIP;UID=username;PWD=password"
+with ibm_db_ctx.Db2connect(conn_str, '','') as conn:
+    stmt = ibm_db.exec_immediate(conn, "SELECT * FROM my_table")
+    while ibm_db.fetch_row(stmt):
+        row = ibm_db.fetch_tuple(stmt)
+        print(row)
+```
+
+Creates an instance of Db2connect with 'conn_str'.Inside with' block, 'conn' represents the active database connection object.
+And perfomrs the database operations such as executing query (ibm_db.exec_immediate) and fetching results (ibm_db.fetch_row and ibm_db.fetch_tuple).
+The connection object is active only within with block.
+The connection gets automatically closed once the with block execution completed.
+
+Other examples:
+[Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_context_ConnDb.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_context_ConnDbUncatalogedConn.py)
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_context_ConnActive.py)
 
 ### Supported Options ###
 Python ibm_db driver supports only a subset of Db2 ODBC and CLI Driver's connection and statement level attributes. However, you can set other supported configuration keywords through db2dsdriver.cfg file. Refer to [db2dsdriver.cfg configuration keywords](https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.swg.im.dbclient.config.doc/doc/c0054698.html) for more details.
