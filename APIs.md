@@ -57,7 +57,7 @@ Table of Contents
 * [ibm_db.stmt_errormsg](#ibm_dbstmt_errormsg)
 * [ibm_db.table_privileges](#ibm_dbtable_privileges)
 * [ibm_db.tables](#ibm_dbtables)
-* [Context manager with connection object] (https://github.com/ibmdb/python-ibmdb/wiki/APIs#context-manager-with-connection-object)Context manager support with connection object
+* [Context manager with connection object](https://github.com/ibmdb/python-ibmdb/wiki/APIs#context-manager-with-connection-object)Context manager support with connection object
 ### ibm_db.active ###
 `bool ibm_db.active(IBM_DBConnection connection)`
 
