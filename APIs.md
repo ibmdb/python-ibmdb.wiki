@@ -2447,8 +2447,8 @@ except:
     print("SQLCODE = {}".format(ibm_db.get_sqlcode()))
 ```
 
-Other Examples: [Example1] (https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_stmt_get_sqlcode.py)
-                [Example2] (https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_conn_get_sqlcode.py)
+Other Examples: [Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_stmt_get_sqlcode.py)
+                [Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_conn_get_sqlcode.py)
 
 
 
