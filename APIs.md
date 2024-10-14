@@ -57,6 +57,7 @@ Table of Contents
 * [ibm_db.stmt_errormsg](#ibm_dbstmt_errormsg)
 * [ibm_db.table_privileges](#ibm_dbtable_privileges)
 * [ibm_db.tables](#ibm_dbtables)
+* [ibm_db.get_sqlcode(#get_sqlcode)
 * [Context manager with connection object](https://github.com/ibmdb/python-ibmdb/wiki/APIs#context-manager-with-connection-object)
 ### ibm_db.active ###
 `bool ibm_db.active(IBM_DBConnection connection)`
@@ -2403,6 +2404,54 @@ while dataRecord:
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-tables.py)
 
+### ibm_db.get_Sqlcode ###
+ibm_db.get_sqlcode
+string ibm_db.get_sqlcode ( [IBM_DB Connection connection]/[IBM_DBStatement stmt] )
+
+**Description**
+
+When not passed any parameters, returns the SQLCODE representing the last database connection attempt failed\the reason the last attempt to return an IBM_DBStatement via ibm_db.prepare(), ibm_db.exec_immediate(), or ibm_db.callproc() failed.
+
+When passed a valid IBM_DBStatement\IBM_DBConnection, returns the SQLCODE representing the reason that the last operation using the resource failed\last operation using a IBM_DBConnection failed.
+ 
+**Parameters**
+
+*connection\stmt - A valid IBM_DBConnectionA\valid IBM_DBStatement.
+ 
+**Return Values**
+
+Returns a string containing the SQLCODE value or an empty string if there was no error.
+
+**Example**
+```
+#For connection Object: 
+import ibm_db
+#try connecting with an invalid connection string
+try:
+    conn=ibm_db.connect("DATABASE=database;HOSTNAME=hostname;PORT=port;PROTOCOL=TCPIP;UID=invalidusername;PWD=password",'','')
+except:
+    print("Error in connection, sqlcode  = ")
+    errorcode = ibm_db.get_sqlcode()
+    print(errorcode)
+		
+#For statement object
+import ibm_db
+conn=ibm_db.connect("DATABASE=database;HOSTNAME=hostname;PORT=port;PROTOCOL=TCPIP;UID=username;PWD=password",'','')
+
+create_table = "create table index_test(id int, data VARCHAR(50)"
+try:
+    rc = ibm_db.exec_immediate(conn, create_table)
+except:
+    print("Query ' {} ' failed with ".format(create_table))
+    print("SQLCODE = {}".format(ibm_db.get_sqlcode()))
+```
+
+Other Examples: [Example1] (https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_stmt_get_sqlcode.py)
+                [Example2] (https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_conn_get_sqlcode.py)
+
+
+
+
 ### Context manager with connection object ###
 
 Using a context manager with a connection object is a great way to ensure that resources are properly managed and cleaned up, especially in scenarios such as database connections where it's crucial to handle connections properly.
@@ -2453,3 +2502,4 @@ Connection Options:
 Statement Options:
 * SQL_ATTR_ROWCOUNT_PREFETCH
 * SQL_ATTR_QUERY_TIMEOUT
+* SQL_ATTR_CALL_RETURN
