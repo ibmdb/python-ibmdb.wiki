@@ -2406,8 +2406,8 @@ Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-tables.py)
 
 ### ibm_db.get_Sqlcode ###
-ibm_db.get_sqlcode
-string ibm_db.get_sqlcode ( [IBM_DB Connection connection]/[IBM_DBStatement stmt] )
+
+`string ibm_db.get_sqlcode ([IBM_DB Connection connection]/ [IBM_DBStatement stmt]) `
 
 **Description**
 
