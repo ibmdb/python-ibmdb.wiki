@@ -59,6 +59,9 @@ Table of Contents
 * [ibm_db.tables](#ibm_dbtables)
 * [ibm_db.get_sqlcode](https://github.com/ibmdb/python-ibmdb/wiki/APIs#ibm_dbget_sqlcode)
 * [Context manager with connection object](https://github.com/ibmdb/python-ibmdb/wiki/APIs#context-manager-with-connection-object)
+* [ibm_db.fetchone](#ibm_dbfetchone)
+* [ibm_db.fetchmany](#ibm_dbfetchmany)
+* [ibm_db.fetchall](#ibm_dbfetchall)
 
 ### ibm_db.active ###
 `bool ibm_db.active(IBM_DBConnection connection)`
@@ -2482,6 +2485,108 @@ Other examples:
 [Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_context_ConnDb.py)
 [Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_context_ConnDbUncatalogedConn.py)
 [Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_context_ConnActive.py)
+
+### ibm_db.fetchone ###
+
+`tuple ibm_db.fetchone ( IBM_DBStatement stmt ) `
+
+**Description**
+
+Returns a tuple, indexed by column position, representing a row in a result set.
+
+**Parameters**
+
+*stmt - A valid IBM_DBStatement.
+
+**Return Values**
+
+Returns a tuple containing all the column values in the result set of first row.
+
+**Example**
+```
+import ibm_db
+conn=ibm_db.connect("DATABASE=database;HOSTNAME=hostname;PORT=port;PROTOCOL=TCPIP;UID=username;PWD=password",'','')
+
+sql = "select * from tabmany"
+stmt = ibm_db.exec_immediate(conn, sql)
+
+row = ibm_db.fetchone(stmt)
+print(row)
+ibm_db.close(conn)
+```
+
+Other Examples: [Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_312_FetchOne.py)
+
+### ibm_db.fetchmany ###
+
+`list ibm_db.fetchmany ( IBM_DBStatement stmt, numberOfRows ) `
+
+**Description**
+
+Returns a specified number of rows from the result set of an SQL query execution, returning them as a list of tuples.
+If there are fewer rows remaining than requested, it will return all remaining rows.
+If no rows remain, it returns an empty list.
+
+**Parameters**
+
+*stmt - A valid IBM_DBStatement.
+*numberOfRows - The number of rows to fetch. This is an integer that specifies how many rows should be returned in the result.
+
+**Return Values**
+
+Returns a list of tuples, where each tuple represents a row from the result set.
+If there are fewer rows than requested, it will return all remaining rows.
+If no more rows are available, it returns an empty list.
+
+**Example**
+```
+import ibm_db
+conn=ibm_db.connect("DATABASE=database;HOSTNAME=hostname;PORT=port;PROTOCOL=TCPIP;UID=username;PWD=password",'','')
+
+sql = "select * from tabmany"
+stmt = ibm_db.exec_immediate(conn, sql)
+
+rows = ibm_db.fetchmany(stmt,2)
+print(rows)
+ibm_db.close(conn)
+```
+
+Other Examples: [Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_313_FetchMany.py)
+
+### ibm_db.fetchall ###
+
+`tuple ibm_db.fetchall ( IBM_DBStatement stmt ) `
+
+**Description**
+
+retrieves all the rows from the result set of an SQL query execution,
+returning them as a list of tuples.
+Each tuple corresponds to a row in the result set, and the list contains all rows that were returned by the query.
+If no rows are available, it returns an empty list.
+
+**Parameters**
+
+*stmt - A valid IBM_DBStatement.
+
+**Return Values**
+
+Returns a list of tuples, where each tuple represents a row from the result set.
+If no rows are left, it returns an empty list.
+
+**Example**
+```
+import ibm_db
+conn=ibm_db.connect("DATABASE=database;HOSTNAME=hostname;PORT=port;PROTOCOL=TCPIP;UID=username;PWD=password",'','')
+
+sql = "select * from tabmany"
+stmt = ibm_db.exec_immediate(conn, sql)
+
+allRows = ibm_db.fetchall(stmt)
+print(allRows)
+ibm_db.close(conn)
+```
+
+Other Examples: [Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_314_FetchAll.py)
 
 ### Supported Options ###
 Python ibm_db driver supports only a subset of Db2 ODBC and CLI Driver's connection and statement level attributes. However, you can set other supported configuration keywords through db2dsdriver.cfg file. Refer to [db2dsdriver.cfg configuration keywords](https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.swg.im.dbclient.config.doc/doc/c0054698.html) for more details.
