@@ -77,6 +77,8 @@ Checks if the specified IBM_DBConnection is active.
 * `True` - the resource is active
 * `False` - the resource is not active
 
+**Note: ** This API will not be applicable for IBM ODBC Driver for z/OS server.
+
 **Example**
 ```python
 import ibm_db
