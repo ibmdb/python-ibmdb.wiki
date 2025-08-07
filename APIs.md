@@ -1481,7 +1481,7 @@ result = ibm_db.execute(stmt)
 if result:
     ibm_db.free_result(stmt)
 else:
-    print(ibm_db..stmt_errormsg())
+    print(ibm_db.stmt_errormsg())
 ibm_db.rollback(conn)
 ibm_db.close(conn)
 ```
@@ -2289,10 +2289,20 @@ try:
 except:
     print("Query ' {} ' failed with ".format(create_table))
     print("SQLSTATE = {}".format(ibm_db.stmt_error()))
+
+# example using ibm_db_dbi module
+import ibm_db_dbi
+conn = ibm_db_dbi.connect("DATABASE=database;HOSTNAME=hostname;PORT=port;PROTOCOL=TCPIP;UID=username;PWD=password")
+cursor = conn.cursor()
+try:
+    cursor.execute("create table index_test(id int, data VARCHAR(50)")
+except Exception:
+    print(cursor.stmt_error())
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-stmt_error.py)
 [Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_6561_InsertNULLValues.py)
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_316_stmtErrormsg_stmtError_DBI.py)
 
 ### ibm_db.stmt_errormsg ###
 `string ibm_db.stmt_errormsg ( [IBM_DBStatement stmt] )`
@@ -2327,10 +2337,20 @@ try:
 except:
     print("Query ' {} ' failed with ".format(create_table))
     print("Error : {}".format(ibm_db.stmt_errormsg()))
+
+# example using ibm_db_dbi module
+import ibm_db_dbi
+conn = ibm_db_dbi.connect("DATABASE=database;HOSTNAME=hostname;PORT=port;PROTOCOL=TCPIP;UID=username;PWD=password")
+cursor = conn.cursor()
+try:
+    cursor.execute("create table index_test(id int, data VARCHAR(50)")
+except Exception:
+    print(cursor.stmt_errormsg())
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-stmt_errormsg.py)
 [Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_180_StmtErrMsg.py)
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_316_stmtErrormsg_stmtError_DBI.py)
 
 ### ibm_db.table_privileges ###
 `IBM_DBStatement ibm_db.table_privileges ( IBM_DBConnection connection [, string qualifier [, string schema [, string table_name]]] )`
