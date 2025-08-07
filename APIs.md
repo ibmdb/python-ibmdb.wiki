@@ -496,10 +496,19 @@ except:
     print("Error in connection, sqlstate = ")
     errorState = ibm_db.conn_error()
     print(errorState)
+
+#example using ibm_db_dbi
+import ibm_db_dbi
+#try connecting with an invalid user name
+try:
+    conn = ibm_db_dbi.connect("DATABASE=database;HOSTNAME=hostname;PORT=port;PROTOCOL=TCPIP;UID=invalidusername;PWD=password")
+except Exception:
+    print("SQLSTATE:", ibm_db_dbi.conn_error())
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-conn_error.py)
 [Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_081_ConnWrongUser.py)
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_317_connErrormsg_connError_DBI.py)
 
 ### ibm_db.conn_errormsg ###
 `string ibm_db.conn_errormsg ( [IBM_DBConnection connection] )`
@@ -528,10 +537,19 @@ except:
     print("Error in connection, sqlstate = ")
     errorMsg = ibm_db.conn_errormsg()
     print(errorMsg)
+
+#example using ibm_db_dbi
+import ibm_db_dbi
+#try connecting with an invalid user name
+try:
+    conn = ibm_db_dbi.connect("DATABASE=database;HOSTNAME=hostname;PORT=port;PROTOCOL=TCPIP;UID=invalidusername;PWD=password")
+except Exception:
+    print(ibm_db_dbi.conn_errormsg())
 ```
 Other examples:
 [Example1](https://github.com/IBM/db2-python/blob/master/Python_Examples/ibm_db/ibm_db-conn_errormsg.py)
 [Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_082_ConnWrongPwd.py)
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_317_connErrormsg_connError_DBI.py)
 
 ### ibm_db.connect ###
 `IBM_DBConnection ibm_db.connect(string database, string user, string password , [dict options [, constant replace_quoted_literal]])`
