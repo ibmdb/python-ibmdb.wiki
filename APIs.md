@@ -2488,10 +2488,32 @@ try:
 except:
     print("Query ' {} ' failed with ".format(create_table))
     print("SQLCODE = {}".format(ibm_db.get_sqlcode()))
+
+
+# example using ibm_db_dbi module
+
+
+#For connection Object:
+import ibm_db_dbi
+#try connecting with an invalid connection string
+try:
+    conn = ibm_db_dbi.connect("DATABASE=database;HOSTNAME=hostname;PORT=port;PROTOCOL=TCPIP;UID=invalidusername;PWD=password"0)
+except Exception:
+    print(ibm_db_dbi.get_sqlcode())
+
+#For statement object:
+import ibm_db_dbi
+conn = ibm_db_dbi.connect("DATABASE=database;HOSTNAME=hostname;PORT=port;PROTOCOL=TCPIP;UID=username;PWD=password")
+cursor = conn.cursor()
+try:
+    cursor.execute("create table index_test(id int, data VARCHAR(50)")
+except Exception:
+    print(ibm_db_dbi.get_sqlcode())
 ```
 
 Other Examples: [Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_stmt_get_sqlcode.py)
                 [Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_conn_get_sqlcode.py)
+                [Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_318_get_sqlcode_DBI.py)
 
 
 
