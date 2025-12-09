@@ -170,6 +170,9 @@ part of the optional input tuple to ibm_db.execute().
     *  `SQL_VARGRAPHIC`
     *  `SQL_WCHAR`
     *  `SQL_XML`
+    *  `SQL_TYPE_TIMESTAMP_WITH_TIMEZONE`
+  
+  **Note:** SQL_TYPE_TIMESTAMP_WITH_TIMEZONE is supported only on IBM Db2 for z/OS.
 * precision - The precision of the variable
 * scale - The scale of the variable
 
