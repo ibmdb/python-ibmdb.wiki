@@ -62,6 +62,7 @@ Table of Contents
 * [ibm_db.fetchone](#ibm_dbfetchone)
 * [ibm_db.fetchmany](#ibm_dbfetchmany)
 * [ibm_db.fetchall](#ibm_dbfetchall)
+* [ibm_db.fetch_callproc](#ibm_dbfetchcallproc)
 
 ### ibm_db.active ###
 `bool ibm_db.active(IBM_DBConnection connection)`
@@ -2652,6 +2653,95 @@ ibm_db.close(conn)
 ```
 
 Other Examples: [Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_314_FetchAll.py)
+
+
+### ibm_db.fetch_callproc ###
+
+`( IBM_DBStatement [, ...] ) ibm_db.fetch_callproc( IBM_DBStatement statement ) `
+
+**Description**
+
+Retrieves the updated parameter values and result sets from a stored procedure call previously prepared and executed using ibm_db.prepare/ibm_db.execute.
+Fetches the results of a stored procedure call, including support for both scalar parameters and array parameters.
+
+Returns a tuple containing:
+The IBM_DBStatement object representing the executed procedure.
+Parameters passed to the procedure, with any OUT or INOUT arguments updated to reflect the values returned by the database. IN parameters remain unchanged.
+
+This API allows to pass Python lists(for arrays) or scalars(for single values) as parameters, and receive the updated values after execution in a consistent format.
+
+**Parameters**
+
+*statement – A valid IBM_DBStatement object prepared with ibm_db.prepare() and executed with ibm_db.execute().
+
+**Return Values**
+
+On success,
+A tuple containing an IBM_DBStatement object followed by the parameters passed to the procedure, if any.
+Or an IBM_DBStatement object if there are no parameters passed to procedure
+On failure, the value None
+
+**Example**
+```
+For scalar parameter:
+create_sp = """
+CREATE PROCEDURE process_bigint(IN input_bigint BIGINT, OUT output_bigint BIGINT)
+LANGUAGE SQL
+BEGIN
+    SET output_bigint = input_bigint * 2;
+END
+"""
+ibm_db.exec_immediate(conn, create_sp)
+
+input_value = 123456
+output_value = 0
+
+stmt = ibm_db.prepare(conn, "{call process_bigint(?, ?)}")
+ibm_db.bind_param(stmt, 1, input_value)
+ibm_db.bind_param(stmt, 2, output_value, ibm_db.SQL_PARAM_OUTPUT)
+
+ibm_db.execute(stmt)
+res = ibm_db.fetch_callproc(stmt)
+print("result:", res)
+ibm_db.close(conn)
+
+For array parameters:
+
+create_sp = """
+CREATE PROCEDURE process_float_array(IN input_vals float_array, OUT output_vals float_array)
+LANGUAGE SQL
+BEGIN
+    DECLARE i INT DEFAULT 1;
+    DECLARE temp_array float_array;
+
+    WHILE i <= CARDINALITY(input_vals) DO
+        SET temp_array[i] = input_vals[i] * 2.5;
+        SET i = i + 1;
+    END WHILE;
+
+    SET output_vals = temp_array;
+END
+"""
+ibm_db.exec_immediate(conn, create_sp)
+
+input_array = [8723.0, 100.0, 3.14]
+output_array = [0.0] * len(input_array)
+
+stmt = ibm_db.prepare(conn, "CALL process_float_array(?, ?)")
+ibm_db.bind_param(stmt, 1, input_array, ibm_db.SQL_PARAM_INPUT)
+ibm_db.bind_param(stmt, 2, output_array, ibm_db.SQL_PARAM_OUTPUT)
+
+ibm_db.execute(stmt)
+result = ibm_db.fetch_callproc(stmt)
+print("result:", result)
+ibm_db.close(conn)
+```
+
+Other Examples: [Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_scalarsp_execute.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_sparray_cardinalities.py)
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_sparray_computations.py)
+[Example4](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_sparray_inout_computations.py)
+[Example5](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_sparray_input_output_computations.py)
 
 ### Supported Options ###
 Python ibm_db driver supports only a subset of Db2 ODBC and CLI Driver's connection and statement level attributes. However, you can set other supported configuration keywords through db2dsdriver.cfg file. Refer to [db2dsdriver.cfg configuration keywords](https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.swg.im.dbclient.config.doc/doc/c0054698.html) for more details.
