@@ -62,7 +62,7 @@ Table of Contents
 * [ibm_db.fetchone](#ibm_dbfetchone)
 * [ibm_db.fetchmany](#ibm_dbfetchmany)
 * [ibm_db.fetchall](#ibm_dbfetchall)
-* [ibm_db.fetch_callproc](#ibm_dbfetchcallproc)
+* [ibm_db.fetch_callproc](https://github.com/ibmdb/python-ibmdb/wiki/APIs#ibm_dbfetch_callproc)
 
 ### ibm_db.active ###
 `bool ibm_db.active(IBM_DBConnection connection)`
