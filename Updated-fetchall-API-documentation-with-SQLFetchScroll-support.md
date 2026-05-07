@@ -2673,10 +2673,10 @@ Other Example: [Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_
 
 **Description**
 
-retrieves all the rows from the result set of an SQL query execution,
-returning them as a list of tuples.
-Each tuple corresponds to a row in the result set, and the list contains all rows that were returned by the query.
-If no rows are available, it returns an empty list.
+Retrieves all the rows from the result set of an SQL query execution, returning them as a list of tuples. Each tuple corresponds to a row in the result set, and the list contains all rows that were returned by the query. If no rows are available, it returns an empty list.
+Internally uses SQLFetchScroll for rowset-based fetching, which is significantly faster than row-by-row SQLFetch for large result sets. The number of rows fetched per SQLFetchScroll call is controlled by SQL_ATTR_ROW_ARRAY_SIZE (default: 1000). You can tune this value using ibm_db.set_option() before calling fetchall.
+
+**Note:** When the result set contains LOB columns (BLOB, CLOB, DBCLOB, XML), the function automatically falls back to single-row SQLFetch + SQLGetData since LOB data cannot be array-bound.
 
 **Parameters**
 
@@ -2687,20 +2687,65 @@ If no rows are available, it returns an empty list.
 Returns a list of tuples, where each tuple represents a row from the result set.
 If no rows are left, it returns an empty list.
 
-**Example**
+**Examples**
 ```
+# Example 1: Basic usage (default SQL_ATTR_ROW_ARRAY_SIZE = 1000)
+
 import ibm_db
-conn=ibm_db.connect("DATABASE=database;HOSTNAME=hostname;PORT=port;PROTOCOL=TCPIP;UID=username;PWD=password",'','')
-
-sql = "select * from tabmany"
+conn = ibm_db.connect("DATABASE=testdb;HOSTNAME=localhost;PORT=50000;PROTOCOL=TCPIP;UID=user;PWD=password", "", "")
+sql = "SELECT id, name, salary FROM employee"
 stmt = ibm_db.exec_immediate(conn, sql)
-
-allRows = ibm_db.fetchall(stmt)
-print(allRows)
+# Fetch all rows (internally uses SQLFetchScroll with default rowset size 1000)
+rows = ibm_db.fetchall(stmt)
+for row in rows:
+    print(row)  # e.g. (1, 'John', 50000.00)
 ibm_db.close(conn)
-```
 
-Other Examples: [Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_314_FetchAll.py)
+
+# Example 2: Custom SQL_ATTR_ROW_ARRAY_SIZE for performance tuning
+
+import ibm_db
+conn = ibm_db.connect("DATABASE=testdb;HOSTNAME=localhost;PORT=50000;PROTOCOL=TCPIP;UID=user;PWD=password", "", "")
+sql = "SELECT id, name, salary FROM employee"
+stmt = ibm_db.prepare(conn, sql)
+# Set rowset size to 50 (number of rows fetched per SQLFetchScroll call)
+ibm_db.set_option(stmt, {ibm_db.SQL_ATTR_ROW_ARRAY_SIZE: 50}, 0)
+# Verify the value
+value = ibm_db.get_option(stmt, ibm_db.SQL_ATTR_ROW_ARRAY_SIZE, 0)
+print("SQL_ATTR_ROW_ARRAY_SIZE =", value)  # Output: 50
+ibm_db.execute(stmt)
+# Fetch all rows
+rows = ibm_db.fetchall(stmt)
+print("Total rows:", len(rows))
+ibm_db.close(conn)
+
+# Example 3: Using ibm_db_dbi
+
+import ibm_db
+import ibm_db_dbi
+conn = ibm_db_dbi.connect("DATABASE=testdb;HOSTNAME=localhost;PORT=50000;PROTOCOL=TCPIP;UID=user;PWD=password", "", "")
+cursor = conn.cursor()
+cursor.execute("SELECT id, name, salary FROM employee")
+# Fetch all rows using DBI cursor
+rows = cursor.fetchall()
+for row in rows:
+    print(row)  # e.g. (1, 'John', 50000.00)
+# To set SQL_ATTR_ROW_ARRAY_SIZE with DBI:
+# Must set AFTER cursor.execute() but BEFORE fetch
+cursor.execute("SELECT id, name, salary FROM employee")
+ibm_db.set_option(cursor.stmt_handler, {ibm_db.SQL_ATTR_ROW_ARRAY_SIZE: 50}, 0)
+rows = cursor.fetchall()
+print("Total rows:", len(rows))
+cursor.close()
+conn.close()
+
+```
+**Notes**
+* SQL_ATTR_ROW_ARRAY_SIZE controls how many rows the ODBC driver fetches per SQLFetchScroll call internally. It does NOT limit the total number of rows returned — fetchall always returns all rows.
+* Default SQL_ATTR_ROW_ARRAY_SIZE is 1000. For very large result sets, tuning this value can improve performance.
+* A 64 MB buffer cap is enforced — if the total buffer size for all columns exceeds 64 MB, the rowset size is automatically reduced.
+
+Other Example: [Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_314_FetchAll.py)
 
 
 ### ibm_db.fetch_callproc ###
