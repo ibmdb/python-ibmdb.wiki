@@ -2589,14 +2589,15 @@ Other Examples: [Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm
 
 **Description**
 
-Returns a specified number of rows from the result set of an SQL query execution, returning them as a list of tuples.
-If there are fewer rows remaining than requested, it will return all remaining rows.
-If no rows remain, it returns an empty list.
+Returns a list of tuples containing the requested number of rows from the result set. Uses SQLFetchScroll internally for rowset-based fetching, which is significantly faster than row-by-row SQLFetch for large result sets.
+The number of rows fetched per SQLFetchScroll call is controlled by SQL_ATTR_ROW_ARRAY_SIZE (default: 1000). You can tune this value using ibm_db.set_option() before calling fetchmany.
+
+**Note:** When the result set contains LOB columns (BLOB, CLOB, DBCLOB, XML), the function automatically falls back to single-row SQLFetch + SQLGetData since LOB data cannot be array-bound.
 
 **Parameters**
 
-*stmt - A valid IBM_DBStatement.
-*numberOfRows - The number of rows to fetch. This is an integer that specifies how many rows should be returned in the result.
+* *stmt - A valid IBM_DBStatement resource containing a result set.
+* *numberOfRows - The number of rows to fetch. This is an integer that specifies how many rows should be returned in the result. Must be greater than zero.
 
 **Return Values**
 
@@ -2604,20 +2605,67 @@ Returns a list of tuples, where each tuple represents a row from the result set.
 If there are fewer rows than requested, it will return all remaining rows.
 If no more rows are available, it returns an empty list.
 
-**Example**
+**Examples**
 ```
+# Example 1: Basic usage (default SQL_ATTR_ROW_ARRAY_SIZE = 1000)
+
 import ibm_db
-conn=ibm_db.connect("DATABASE=database;HOSTNAME=hostname;PORT=port;PROTOCOL=TCPIP;UID=username;PWD=password",'','')
-
-sql = "select * from tabmany"
+conn = ibm_db.connect("DATABASE=testdb;HOSTNAME=localhost;PORT=50000;PROTOCOL=TCPIP;UID=user;PWD=password", "", "")
+sql = "SELECT id, name, salary FROM employee"
 stmt = ibm_db.exec_immediate(conn, sql)
-
-rows = ibm_db.fetchmany(stmt,2)
-print(rows)
+# Fetch 10 rows at a time (internally uses SQLFetchScroll with default rowset size 1000)
+rows = ibm_db.fetchmany(stmt, 10)
+for row in rows:
+    print(row)  # e.g. (1, 'John', 50000.00)
 ibm_db.close(conn)
-```
 
-Other Examples: [Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_313_FetchMany.py)
+
+# Example 2: Custom SQL_ATTR_ROW_ARRAY_SIZE for performance tuning
+
+import ibm_db
+conn = ibm_db.connect("DATABASE=testdb;HOSTNAME=localhost;PORT=50000;PROTOCOL=TCPIP;UID=user;PWD=password", "", "")
+sql = "SELECT id, name, salary FROM employee"
+stmt = ibm_db.exec_immediate(conn, sql)
+# Set rowset size to 50 (number of rows fetched per SQLFetchScroll call)
+ibm_db.set_option(stmt, {ibm_db.SQL_ATTR_ROW_ARRAY_SIZE: 50}, 0)
+# Verify the value
+value = ibm_db.get_option(stmt, ibm_db.SQL_ATTR_ROW_ARRAY_SIZE, 0)
+print("SQL_ATTR_ROW_ARRAY_SIZE =", value)  # Output: 50
+# Fetch 20 rows
+rows = ibm_db.fetchmany(stmt, 20)
+for row in rows:
+    print(row)  # e.g. (1, 'John', 50000.00)
+ibm_db.close(conn)
+
+
+# Example 3: Using ibm_db_dbi
+
+import ibm_db
+import ibm_db_dbi
+conn = ibm_db_dbi.connect("DATABASE=testdb;HOSTNAME=localhost;PORT=50000;PROTOCOL=TCPIP;UID=user;PWD=password", "", "")
+cursor = conn.cursor()
+cursor.execute("SELECT id, name, salary FROM employee")
+# Fetch 10 rows using DBI cursor
+rows = cursor.fetchmany(10)
+for row in rows:
+    print(row)  # e.g. (1, 'John', 50000.00)
+# To set SQL_ATTR_ROW_ARRAY_SIZE with DBI:
+# Must set AFTER cursor.execute() but BEFORE fetch
+cursor.execute("SELECT id, name, salary FROM employee")
+ibm_db.set_option(cursor.stmt_handler, {ibm_db.SQL_ATTR_ROW_ARRAY_SIZE: 50}, 0)
+rows = cursor.fetchmany(20)
+for row in rows:
+    print(row)
+cursor.close()
+conn.close()
+```
+**Notes**
+* SQL_ATTR_ROW_ARRAY_SIZE controls how many rows the ODBC driver fetches per SQLFetchScroll call internally. It does NOT limit the number of rows returned by fetchmany — the numberOfRows parameter does that.
+* Default SQL_ATTR_ROW_ARRAY_SIZE is 1000. For small result sets, the overhead is minimal. For very large result sets, tuning this value can improve performance.
+* If SQL_ATTR_ROW_ARRAY_SIZE is larger than numberOfRows, only numberOfRows rows are returned.
+* A 64 MB buffer cap is enforced — if the total buffer size for all columns exceeds 64 MB, the rowset size is automatically reduced.
+
+Other Example: [Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_313_FetchMany.py)
 
 ### ibm_db.fetchall ###
 
