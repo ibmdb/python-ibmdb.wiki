@@ -63,6 +63,12 @@ Table of Contents
 * [ibm_db.fetchmany](#ibm_dbfetchmany)
 * [ibm_db.fetchall](#ibm_dbfetchall)
 * [ibm_db.fetch_callproc](https://github.com/ibmdb/python-ibmdb/wiki/APIs#ibm_dbfetch_callproc)
+* [ibm_db.alloc_env_handle](#ibm_dballoc_env_handle)
+* [ibm_db.set_env_attr](#ibm_dbset_env_attr)
+* [ibm_db.free_env_handle](#ibm_dbfree_env_handle)
+* [ibm_db.connect_coordinated](#ibm_dbconnect_coordinated)
+* [ibm_db.commit_two_phase](#ibm_dbcommit_two_phase)
+* [ibm_db.rollback_two_phase](#ibm_dbrollback_two_phase)
 
 ### ibm_db.active ###
 `bool ibm_db.active(IBM_DBConnection connection)`
@@ -2835,6 +2841,227 @@ Other Examples: [Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm
 [Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_sparray_computations.py)
 [Example4](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_sparray_inout_computations.py)
 [Example5](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_sparray_input_output_computations.py)
+
+### ibm_db.alloc_env_handle
+
+[](https://github.com/ibmdb/python-ibmdb/wiki/APIs#ibm_dballoc_env_handle)
+
+`IBM_DBEnvHandle ibm_db.alloc_env_handle()`
+
+**Description**
+
+Allocates a shared SQLHENV environment handle for use with coordinated (two-phase commit) transactions. The environment is configured with `SQL_ATTR_CONNECTTYPE = SQL_COORDINATED_TRANS` by default. Use `ibm_db.set_env_attr()` to override environment attributes before creating connections.
+
+Note: `SQL_ATTR_CONNECTTYPE` is configured on the shared environment handle, not on individual connections. Connections created with `ibm_db.connect_coordinated()` inherit this setting automatically.
+
+**Parameters**
+
+None.
+
+**Return Values**
+- On success, an `IBM_DBEnvHandle` resource
+- On failure, raises an `Exception`
+
+**Example**
+```
+import ibm_db
+
+env = ibm_db.alloc_env_handle()
+print(env)
+```
+Other examples: [Example](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/duow/test_two_phase_commit.py)
+
+### ibm_db.set_env_attr
+
+[](https://github.com/ibmdb/python-ibmdb/wiki/APIs#ibm_dbset_env_attr)
+
+`bool ibm_db.set_env_attr ( IBM_DBEnvHandle env, int attribute, int value )`
+
+**Description**
+
+Sets an environment attribute on a shared environment handle. Use this to override defaults set by `ibm_db.alloc_env_handle()`.
+
+**Parameters**
+- **env** - A valid `IBM_DBEnvHandle` returned from `ibm_db.alloc_env_handle()`
+- **attribute** - The environment attribute identifier (integer).
+- **value** - The integer value to set for the attribute.
+
+**Return Values**
+- `True` — the attribute was set successfully
+- Raises an `Exception` on failure
+
+**Example**
+```
+import ibm_db
+
+env = ibm_db.alloc_env_handle()
+
+# Override an environment attribute
+ibm_db.set_env_attr(env, 1255, 1)
+print("Environment attribute set successfully")
+
+ibm_db.free_env_handle(env)
+```
+Other examples: [Example](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/duow/test_two_phase_commit.py)
+
+### ibm_db.free_env_handle
+
+[](https://github.com/ibmdb/python-ibmdb/wiki/APIs#ibm_dbfree_env_handle)
+
+`bool ibm_db.free_env_handle ( IBM_DBEnvHandle env )`
+
+**Description**
+
+Frees a shared environment handle previously allocated by `ibm_db.alloc_env_handle()`. All connections created under this environment must be closed before calling this function.
+
+**Parameters**
+- **env** - A valid `IBM_DBEnvHandle` returned from `ibm_db.alloc_env_handle()`
+
+**Return Values**
+- `True` — the handle was freed successfully (or was already freed)
+- Raises an `Exception` on failure
+
+**Example**
+```
+import ibm_db
+
+env = ibm_db.alloc_env_handle()
+
+# ... use env ...
+ibm_db.free_env_handle(env)
+print("Environment handle freed")
+```
+Other examples: [Example](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/duow/test_two_phase_commit.py)
+
+### ibm_db.connect_coordinated
+
+[](https://github.com/ibmdb/python-ibmdb/wiki/APIs#ibm_dbconnect_coordinated)
+
+`IBM_DBConnection ibm_db.connect_coordinated ( IBM_DBEnvHandle env, string database, string user, string password )`
+
+**Description**
+
+Creates a connection that participates in coordinated two-phase commit transactions. The connection uses a shared environment handle so that `ibm_db.commit_two_phase()` / `ibm_db.rollback_two_phase()` can commit or rollback all connections under the same environment atomically. AUTOCOMMIT is set to OFF automatically.
+Do not set `SQL_ATTR_CONNECTTYPE` again at connection level for these coordinated connections.
+
+Note: For DUOW test suites, use `CONN_STR1` as the primary DSN and `CONN_STR2_OVERRIDE` as an optional second DSN. Keep `CONN_STR2_OVERRIDE` as an empty string (`""`) when unused; a single space (`" "`) is treated as non-empty and may trigger an invalid connection attempt.
+
+**Parameters**
+- **env** - A valid `IBM_DBEnvHandle` returned from `ibm_db.alloc_env_handle()`
+- **database** - The database alias or a complete connection string in the format: `DATABASE=database;HOSTNAME=hostname;PORT=port;PROTOCOL=TCPIP;UID=username;PWD=password`
+- **user** - The username with which you are connecting to the database. For connection strings, pass an empty string.
+- **password** - The password with which you are connecting to the database. For connection strings, pass an empty string.
+
+**Return Values**
+- On success, an `IBM_DBConnection` connection object
+- On failure, raises an `Exception`
+
+**Example**
+```
+import ibm_db
+env = ibm_db.alloc_env_handle()
+conn_str1 = "DATABASE=db1;HOSTNAME=host1;PORT=50000;PROTOCOL=TCPIP;UID=db2inst1;PWD=password"
+conn_str2 = "DATABASE=db2;HOSTNAME=host2;PORT=50000;PROTOCOL=TCPIP;UID=db2inst1;PWD=password"
+
+conn1 = ibm_db.connect_coordinated(env, conn_str1, "", "")
+print("Connection 1 established")
+conn2 = ibm_db.connect_coordinated(env, conn_str2, "", "")
+print("Connection 2 established")
+
+# Both conn1 and conn2 share the same environment handle
+ibm_db.exec_immediate(conn1, "INSERT INTO t1 VALUES (1, 'test')")
+ibm_db.exec_immediate(conn2, "INSERT INTO t2 VALUES (1, 'test')")
+
+# Commit both connections atomically
+ibm_db.commit_two_phase(env)
+ibm_db.close(conn1)
+ibm_db.close(conn2)
+
+ibm_db.free_env_handle(env)
+```
+Other examples: [Example](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/duow/test_two_phase_commit.py)
+
+### ibm_db.commit_two_phase
+
+[](https://github.com/ibmdb/python-ibmdb/wiki/APIs#ibm_dbcommit_two_phase)
+
+`bool ibm_db.commit_two_phase ( IBM_DBEnvHandle env )`
+
+**Description**
+
+Commits a two-phase transaction across all connections that share the given environment handle. Uses `SQLEndTran(SQL_HANDLE_ENV, ..., SQL_COMMIT)` which instructs Db2 to perform a coordinated two-phase commit across all connections.
+
+**Parameters**
+- **env** - A valid `IBM_DBEnvHandle` returned from `ibm_db.alloc_env_handle()`
+
+**Return Values**
+- `True` — the commit succeeded
+- Raises an `Exception` on failure
+
+**Example**
+
+```
+import ibm_db
+env = ibm_db.alloc_env_handle()
+conn_str1 = "DATABASE=db1;HOSTNAME=host1;PORT=50000;PROTOCOL=TCPIP;UID=db2inst1;PWD=password"
+conn_str2 = "DATABASE=db2;HOSTNAME=host2;PORT=50000;PROTOCOL=TCPIP;UID=db2inst1;PWD=password"
+
+conn1 = ibm_db.connect_coordinated(env, conn_str1, "", "")
+conn2 = ibm_db.connect_coordinated(env, conn_str2, "", "")
+
+ibm_db.exec_immediate(conn1, "INSERT INTO t1 VALUES (1, 'data1')")
+ibm_db.exec_immediate(conn2, "INSERT INTO t2 VALUES (1, 'data2')")
+
+# Commit all connections under env atomically
+rc = ibm_db.commit_two_phase(env)
+print("Two-phase commit:", rc)
+
+ibm_db.close(conn1)
+ibm_db.close(conn2)
+
+ibm_db.free_env_handle(env)
+```
+Other examples: [Example](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/duow/test_two_phase_commit.py)
+
+### ibm_db.rollback_two_phase
+
+[](https://github.com/ibmdb/python-ibmdb/wiki/APIs#ibm_dbrollback_two_phase)
+
+`bool ibm_db.rollback_two_phase ( IBM_DBEnvHandle env )`
+
+**Description**
+
+Rolls back a two-phase transaction across all connections that share the given environment handle. Uses `SQLEndTran(SQL_HANDLE_ENV, ..., SQL_ROLLBACK)`.
+
+**Parameters**
+- **env** - A valid `IBM_DBEnvHandle` returned from `ibm_db.alloc_env_handle()`
+
+**Return Values**
+- `True` — the rollback succeeded
+- Raises an `Exception` on failure
+
+**Example**
+
+```
+import ibm_db
+
+env = ibm_db.alloc_env_handle()
+conn_str1 = "DATABASE=db1;HOSTNAME=host1;PORT=50000;PROTOCOL=TCPIP;UID=db2inst1;PWD=password"
+conn_str2 = "DATABASE=db2;HOSTNAME=host2;PORT=50000;PROTOCOL=TCPIP;UID=db2inst1;PWD=password"
+
+conn1 = ibm_db.connect_coordinated(env, conn_str1, "", "")
+conn2 = ibm_db.connect_coordinated(env, conn_str2, "", "")
+ibm_db.exec_immediate(conn1, "INSERT INTO t1 VALUES (1, 'data1')")
+ibm_db.exec_immediate(conn2, "INSERT INTO t2 VALUES (1, 'data2')")
+
+# Rollback all connections under env atomically
+rc = ibm_db.rollback_two_phase(env)
+print("Two-phase rollback:", rc)
+ibm_db.close(conn1)
+ibm_db.close(conn2)
+ibm_db.free_env_handle(env)
+```
+Other examples: [Example](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/duow/test_two_phase_commit.py)
 
 ### Supported Options ###
 Python ibm_db driver supports only a subset of Db2 ODBC and CLI Driver's connection and statement level attributes. However, you can set other supported configuration keywords through db2dsdriver.cfg file. Refer to [db2dsdriver.cfg configuration keywords](https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.swg.im.dbclient.config.doc/doc/c0054698.html) for more details.
