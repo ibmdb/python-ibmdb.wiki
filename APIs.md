@@ -69,6 +69,11 @@ Table of Contents
 * [ibm_db.connect_coordinated](#ibm_dbconnect_coordinated)
 * [ibm_db.commit_two_phase](#ibm_dbcommit_two_phase)
 * [ibm_db.rollback_two_phase](#ibm_dbrollback_two_phase)
+* [ibm_db.zload_begin](#ibm_dbzload_begin)
+* [ibm_db.zload_put_data](#ibm_dbzload_put_data)
+* [ibm_db.zload_end](#ibm_dbzload_end)
+* [ibm_db.zload_get_diag](#ibm_dbzload_get_diag)
+* [ibm_db_dbi.Cursor zLOAD methods](#ibm_db_dbicursor-zload-methods)
 
 ### ibm_db.active ###
 `bool ibm_db.active(IBM_DBConnection connection)`
@@ -3062,6 +3067,182 @@ ibm_db.close(conn2)
 ibm_db.free_env_handle(env)
 ```
 Other examples: [Example](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/duow/test_two_phase_commit.py)
+
+
+### ibm_db.zload_begin ###
+`bool ibm_db.zload_begin ( resource stmt, string load_stmt [, string utility_id] )`
+
+**Description**
+
+Initializes DRDA fast load on a statement handle by setting zLOAD statement attributes and the begin flag.
+
+**Parameters**
+* stmt - Statement handle returned by ibm_db.prepare().
+* load_stmt - Load control statement string.
+* utility_id - Optional utility identifier string.
+
+**Return Values**
+* `True` - on success
+* `False` - on CLI error
+* Raises `NotImplementedError` when required CLI attributes are not available in the build
+
+**Example**
+```python
+import ibm_db
+conn = ibm_db.connect("DATABASE=database;HOSTNAME=hostname;PORT=port;PROTOCOL=TCPIP;UID=username;PWD=password", '', '')
+stmt = ibm_db.prepare(conn, "some SQL statement")
+
+load_stmt = "LOAD DATA INDDN SYSCLIEN INTO TABLE SCHEMA.TARGET_TABLE"
+rc = ibm_db.zload_begin(stmt, load_stmt, "PYZLOAD001")
+print(rc)
+```
+Other examples:
+[Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_324_ZLoadDelimited.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_326_ZLoadInternal.py)
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_327_ZLoadInternalNoUtilid.py)
+
+### ibm_db.zload_put_data ###
+`bool ibm_db.zload_put_data ( resource stmt, bytes_like data )`
+
+**Description**
+
+Sends one chunk of data to an active zLOAD operation using SQLPutData.
+
+**Parameters**
+* stmt - Statement handle.
+* data - `bytes`, `bytearray`, or `memoryview` containing the chunk to send.
+
+**Return Values**
+* `True` - on success
+* `False` - on CLI error
+
+**Example**
+```python
+import ibm_db
+
+with open("data.del", "rb") as f:
+    chunk = f.read(1024 * 1024)
+    while chunk:
+        rc = ibm_db.zload_put_data(stmt, chunk)
+        chunk = f.read(1024 * 1024)
+```
+Other examples:
+[Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_324_ZLoadDelimited.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_335_ZLoadSpanned.py)
+
+### ibm_db.zload_end ###
+`bool ibm_db.zload_end ( resource stmt )`
+
+**Description**
+
+Marks completion of zLOAD for the statement.
+
+**Parameters**
+* stmt - Statement handle.
+
+**Return Values**
+* `True` - on success
+* `False` - on CLI error
+* Raises `NotImplementedError` when `SQL_ATTR_DB2ZLOAD_END` is not available
+
+**Example**
+```python
+import ibm_db
+rc = ibm_db.zload_end(stmt)
+print(rc)
+```
+Other examples:
+[Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_324_ZLoadDelimited.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_334_ZLoadErrorConditions.py)
+
+### ibm_db.zload_get_diag ###
+`dict ibm_db.zload_get_diag ( resource stmt )`
+
+**Description**
+
+Returns zLOAD diagnostic fields from statement diagnostics.
+
+**Parameters**
+* stmt - Statement handle.
+
+**Return Values**
+
+Returns a dict with the following keys:
+* retcode - Integer return code when available, otherwise `None`.
+* messages - Diagnostic message text when available, otherwise `None`.
+
+**Example**
+```python
+import ibm_db
+diag = ibm_db.zload_get_diag(stmt)
+print("retcode:", diag.get("retcode"))
+print("messages:", diag.get("messages"))
+```
+Other examples:
+[Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_324_ZLoadDelimited.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_334_ZLoadErrorConditions.py)
+
+### ibm_db_dbi.Cursor zLOAD methods ###
+
+**Description**
+
+The DB-API `Cursor` object exposes convenience wrappers around the `ibm_db` zLOAD APIs:
+* `zload_begin(load_statement, utility_id=None)`
+* `zload_put_data(data)`
+* `zload_end()`
+* `zload_get_diag()`
+* `zload_from_file(load_statement, file_path, utility_id=None, chunk_size=1024*1024)`
+
+**Behavior**
+* `zload_begin` validates argument types and ensures a statement handle exists.
+* `zload_put_data` requires an active zLOAD flow and a bytes-like payload.
+* `zload_from_file` streams local file bytes in chunks through `zload_put_data`.
+* `zload_from_file` finalizes with `zload_end` and returns the result of `zload_get_diag`.
+
+**Example**
+```python
+import ibm_db_dbi
+
+dsn = "DATABASE=MYDB;HOSTNAME=myhost;PORT=50000;PROTOCOL=TCPIP"
+conn = ibm_db_dbi.connect(dsn, "user", "password")
+cur = conn.cursor()
+
+load_stmt = (
+    "TEMPLATE SORTIN DSN MYHLQ.SORTIN.T&TIME. "
+    "SPACE(10,10) CYL DISP(NEW,DELETE,DELETE) "
+    "TEMPLATE SORTOUT DSN MYHLQ.SORTOUT.T&TIME. "
+    "SPACE(10,10) CYL DISP(NEW,DELETE,DELETE) "
+    "LOAD DATA INDDN SYSCLIEN WORKDDN(SORTIN,SORTOUT) "
+    "REPLACE PREFORMAT LOG(NO) REUSE NOCOPYPEND "
+    "FORMAT DELIMITED EBCDIC "
+    "INTO TABLE SCHEMA.TARGET_TABLE NUMRECS 30000"
+)
+
+diag = cur.zload_from_file(
+    load_stmt,
+    "./ibm_db_tests/data/block.cust.del",
+    utility_id="PYZLOAD001",
+    chunk_size=10_000_000,
+)
+
+print("retcode:", diag.get("retcode"))
+print("messages:", diag.get("messages"))
+conn.commit()
+cur.close()
+conn.close()
+```
+Other examples:
+[Example1](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_333_ZLoadDbiCursorFromFile.py)
+[Example2](https://github.com/ibmdb/python-ibmdb/blob/master/ibm_db_tests/test_323_ZLoadApiSurface.py)
+[Example3](https://github.com/ibmdb/python-ibmdb/blob/master/asyncio_testsuite/test_36_async_zload_integration.py)
+
+**Note:**
+* zLOAD APIs are available only when CLI headers provide the required zLOAD symbols.
+* On unsupported builds, APIs may raise `NotImplementedError` or `NotSupportedError`.
+* These APIs are intended for Db2 for z/OS DRDA fast load flows.
+* Always check `retcode` from `zload_get_diag` and treat values greater than 4 as failure.
+* Choose `chunk_size` based on workload and memory profile.
+
 
 ### Supported Options ###
 Python ibm_db driver supports only a subset of Db2 ODBC and CLI Driver's connection and statement level attributes. However, you can set other supported configuration keywords through db2dsdriver.cfg file. Refer to [db2dsdriver.cfg configuration keywords](https://www.ibm.com/support/knowledgecenter/en/SSEPGG_11.1.0/com.ibm.swg.im.dbclient.config.doc/doc/c0054698.html) for more details.
